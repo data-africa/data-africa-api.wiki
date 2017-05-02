@@ -79,3 +79,16 @@ To download the data as a CSV, simply add csv into the URL as follows:
 http://api.dataafrica.io/api/join/csv?show=geo&sumlevel=adm0&required=rainfall_awa_mm&where=rainfall_awa_mm.cropland_total_ha:<5000000
 ```
 
+## <a name="climate" href="#climate">Climate</a>
+
+|column name|description|
+|---|---|
+|year|4-digit year value|
+|start_year|4-digit year value|
+| geo |Geography|
+|rainfall_awa_mm|Annual rainfall total, average for 1990-2015, weighted for croplands (mm/yr)|
+|cropland_total_ha|Total cropland area (ha)|
+| cropland_rainfallCVgt20pct_ha |Cropland area where rainfall variability (CV) is greather than 20 percent (ha)|
+| cropland_rainfallCVgt20pct_pct |Percentage of cropland area where rainfall variability (CV) is greather than 20 percent (ha)|
+| cropland_rainfallCVgt30pct_ha |Cropland area where rainfall variability (CV) is greather than 30 percent (ha)|
+| cropland_rainfallCVgt30pct_pct |Percentage of cropland area where rainfall variability (CV) is greather than 30 percent (ha)|
