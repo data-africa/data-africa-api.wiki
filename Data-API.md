@@ -70,3 +70,12 @@ Note the syntax of `variable`.`variable`. The reason for this, is that in comple
 ```
 http://api.dataafrica.io/api/join/?show=geo&sumlevel=adm0&required=rainfall_awa_mm&where=rainfall_awa_mm.cropland_total_ha:<5000000
 ```
+
+## <a name="csv" href="#csv">Download as CSV</a>
+
+To download the data as a CSV, simply add csv into the URL as follows:
+
+```
+http://api.dataafrica.io/api/join/csv?show=geo&sumlevel=adm0&required=rainfall_awa_mm&where=rainfall_awa_mm.cropland_total_ha:<5000000
+```
+
