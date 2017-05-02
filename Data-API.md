@@ -62,11 +62,11 @@ http://api.dataafrica.io/api/join/?show=geo&sumlevel=adm0&required=rainfall_awa_
 ### <a name="where" href="#where">Advanced Filtering</a>
 More complicated filters required additional information. If we wanted to retrieve rainfall data only where the rainfall was less than 800mm on average per year, we could use the `where` clause to achieve this query:
 ```
-http://api.dataafrica.io/api/join/?show=geo&sumlevel=adm0&required=rainfall_awa_mm&where=rainfall_awa_mm.rainfall_awa_mm:%3C800
+http://api.dataafrica.io/api/join/?show=geo&sumlevel=adm0&required=rainfall_awa_mm&where=rainfall_awa_mm.rainfall_awa_mm:<800
 ```
 
 Note the syntax of `variable`.`variable`. The reason for this, is that in complex queries the data may be drawn from multiple tables, and this explicit syntax helps define how the filters should be applied. If we only wanted to see data where the total cropland was less than 500,000 ha:
 
 ```
-http://api.dataafrica.io/api/join/?show=geo&sumlevel=adm0&required=rainfall_awa_mm&where=rainfall_awa_mm.cropland_total_ha:%3C5000000
+http://api.dataafrica.io/api/join/?show=geo&sumlevel=adm0&required=rainfall_awa_mm&where=rainfall_awa_mm.cropland_total_ha:<5000000
 ```
