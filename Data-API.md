@@ -38,6 +38,7 @@ http://api.dataafrica.io/api/join?show=geo&sumlevel=adm0&required=rainfall_awa_m
 parameter|accepted values|description
 :--|:--|:--
 limit|integer|Limits the number of rows returned by the query.
+offset|integer|Number of rows in result by which to offset (i.e skip), useful for pagination.
 order|any available column name|Column name to use for ordering the resulting data array.
 show (required)|any available [attribute](Attribute API)|A comma-separated list of attributes to show in the query.
 sort|`desc` or `asc`|Changes the sort order of the returned data array.
