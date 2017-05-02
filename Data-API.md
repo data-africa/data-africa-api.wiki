@@ -2,8 +2,6 @@
 * [Introduction](#intro)
 * [Query Parameters](#params)
 * [Basic Filtering](#filter)
-* [Substitutions](#subs)
-* [Limitations](#limitations)
 * [Download as CSV](#csv)
 * Variables by Dataset
   * [Climate](#climate)
