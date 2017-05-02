@@ -39,20 +39,34 @@ http://api.dataafrica.io/api/join?show=geo&sumlevel=adm0&required=rainfall_awa_m
 ## <a name="params" href="#params">Query Parameters</a>
 parameter|accepted values|description
 :--|:--|:--
+display_names|`0` or `1`|Show the textual name for any attribute code (as is available).
 limit|integer|Limits the number of rows returned by the query.
 offset|integer|Number of rows in result by which to offset (i.e skip), useful for pagination.
-display_names|`0` or `1`|Show the textual name for any attribute code (as is available).
 order|any available column name|Column name to use for ordering the resulting data array.
+required|any available column name|A comma-separated list of column names to be returned in the query.
 show (required)|any available [attribute](Attribute API)|A comma-separated list of attributes to show in the query.
 sort|`desc` or `asc`|Changes the sort order of the returned data array.
 sumlevel (required)|any available sumlevel for the given attribute|This restricts the data fetched to only display the specified sumlevel(s). If more than one "show" attribute is specified, sumlevel must be a comma-separated list with a value for each attribute.
-required|any available column name|A comma-separated list of column names to be returned in the query.
+where|[see documentation](#where)|Advanced filtering of columns, similar to the WHERE clause on SQL.
 year|`latest`, `oldest`, 4-digit year|Filters the returned data to the given year.
 
-## <a name="filter" href="#filter">Basic Filtering</a>
+## <a name="filter" href="#filter">Filtering</a>
 
-There are two main ways to filter rows in the DataUSA API. One way is through strict equality. For example, if you only wanted to see data for Nigeria (040AF00182):
+### Basic Filtering
+The simplest way to filter is to specify a column as a query parameter in order to perform strict equality matching. For example, if you only wanted to see data for Nigeria (040AF00182):
 
 ```
 http://api.dataafrica.io/api/join/?show=geo&sumlevel=adm0&required=rainfall_awa_mm,cropland_total_ha&geo=040AF00182
+```
+
+### <a name="where" href="#where">Advanced Filtering</a>
+More complicated filters required additional information. If we wanted to retrieve rainfall data only where the rainfall was less than 800mm on average per year, we could use the `where` clause to achieve this query:
+```
+http://api.dataafrica.io/api/join/?show=geo&sumlevel=adm0&required=rainfall_awa_mm&where=rainfall_awa_mm.rainfall_awa_mm:%3C800
+```
+
+Note the syntax of `variable`.`variable`. The reason for this, is that in complex queries the data may be drawn from multiple tables, and this explicit syntax helps define how the filters should be applied. If we only wanted to see data where the total cropland was less than 500,000 ha:
+
+```
+http://api.dataafrica.io/api/join/?show=geo&sumlevel=adm0&required=rainfall_awa_mm&where=rainfall_awa_mm.cropland_total_ha:%3C5000000
 ```
