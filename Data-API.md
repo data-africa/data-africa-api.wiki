@@ -1,7 +1,7 @@
 ## Contents
 * [Introduction](#intro)
 * [Query Parameters](#params)
-* [Basic Filtering](#filter)
+* [Filtering](#filter)
 * [Download as CSV](#csv)
 * Variables by Dataset
   * [Climate](#climate)
