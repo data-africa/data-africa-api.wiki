@@ -3,7 +3,7 @@ The Data Africa API allows users to access slices of data across various sources
 ## Endpoints
 There are 3 different endpoints for the API, each one fulfilling a different role of extracting data from the site:
 
-1. Data - retrieves variables from the most suitable database table (the "logic layer"), based on user-defined filters.
+1. [[Data API]] - retrieves variables from the most suitable database table (the "logic layer"), based on user-defined filters.
 
 2. Attributes - matches the entity IDs returned in the [Data API](Data API) to some base attributes, such as their name and profile image.
 
