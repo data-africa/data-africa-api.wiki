@@ -4,10 +4,10 @@
 * [Filtering](#filter)
 * [Download as CSV](#csv)
 * Variables by Dataset
-  * [Climate](#climate)
   * [Agriculture](#cell5m)
-  * [Poverty](#poverty)
+  * [Climate](#climate)
   * [Health](#health)
+  * [Poverty](#poverty)
 
 ## <a name="intro" href="#intro">Introduction</a>
 
@@ -79,6 +79,16 @@ To download the data as a CSV, simply add csv into the URL as follows:
 http://api.dataafrica.io/api/join/csv?show=geo&sumlevel=adm0&required=rainfall_awa_mm&where=rainfall_awa_mm.cropland_total_ha:<5000000
 ```
 
+## <a name="cell5m" href="#cell5m">Agriculture</a>
+
+|column name|description|
+|---|---|
+|year|4-digit year value|
+|crop|Crop Identifier|
+|water_suppply|Water supply for crop growth (irrigated or rainfed)|
+|harvested_area |Harvested area (hectacres) |
+|value_of_production|Value of production (Intl. $)|
+
 ## <a name="climate" href="#climate">Climate</a>
 
 |column name|description|
@@ -93,12 +103,32 @@ http://api.dataafrica.io/api/join/csv?show=geo&sumlevel=adm0&required=rainfall_a
 | cropland_rainfallCVgt30pct_ha |Cropland area where rainfall variability (CV) is greather than 30 percent (ha)|
 | cropland_rainfallCVgt30pct_pct |Percentage of cropland area where rainfall variability (CV) is greather than 30 percent (ha)|
 
-## <a name="cell5m" href="#cell5m">Agriculture</a>
+## <a name="health" href="#health">Health</a>
 
 |column name|description|
 |---|---|
 |year|4-digit year value|
-|crop|Crop Identifier|
-|water_suppply|Water supply for crop growth (irrigated or rainfed)|
-|harvested_area |Harvested area (hectacres) |
-|value_of_production|Value of production (Intl. $)|
+|dhs_geo|Geography according to the DHS boundary|
+|geo|Geography according to the Cell5M boundary|
+|severity|Severity of condition (moderate/severe)|
+|condition|Condition (wasted/underweight/stunted)|
+|residence|Residence* (urban/rural)|
+|gender|Gender* (male/female)|
+|proportion_of_children|Proportion of children with the condition|
+
+*_one of gender/residence may be specified at a time but not both_
+
+## <a name="poverty" href="#poverty">Poverty</a>
+
+|column name|description|
+|---|---|
+|year|4-digit year value|
+|poverty_geo|Geography according to the poverty boundary|
+|geo|Geography according to the Cell5M boundary|
+|poverty_level|Severity of poverty (ppp1/ppp2)|
+|hc|Headcount ratio of poverty|
+|povgap|Poverty gap ratio|
+|sevpov|Poverty severity ratio|
+|gini|Gini index|
+|totpop|Overall population|
+|num|Number of people in poverty|
