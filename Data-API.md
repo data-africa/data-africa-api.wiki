@@ -5,7 +5,7 @@
 * [Download as CSV](#csv)
 * Variables by Dataset
   * [Climate](#climate)
-  * [Agriculture (Cell5m)](#cell5m)
+  * [Agriculture](#cell5m)
   * [Poverty](#poverty)
   * [Health](#health)
 
