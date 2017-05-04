@@ -126,3 +126,32 @@ server {
      }
 }
 ```
+
+## Process manager configuration
+
+Example systemd configuration for managing the site and API processes. Note these files will need to be customized according to the configuration. In particular paths to the underlying source code folders and Envs folder (assuming virtual environment directories are used) must be updated.
+
+Store the following in /etc/systemd/system/data-africa-api.service:
+```
+[Unit]
+Description = Data Africa API Service
+[Service]
+WorkingDirectory = /path/to/data-africa-api
+ExecStart = /path/to/Envs/data-africa-api/bin/gunicorn -w 4 data_africa:app -b 127.0.0.1:5000 --timeout 120
+Environment=DATA_AFRICA_DB_NAME=data_africa
+Environment=DATA_AFRICA_DB_USER=postgres
+Environment=DATA_AFRICA_DB_PW=YOURPASSWORDGOESHERE
+Environment=DATA_AFRICA_DB_HOST=127.0.0.1
+Environment=DATA_AFRICA_PRODUCTION=True
+Environment=PATH=/path/to/Envs/data-africa-api/bin/
+```
+
+Store the following in /etc/systemd/system/data-africa-site.service:
+```
+[Unit]
+Description = Data Africa Site Service
+[Service]
+WorkingDirectory = /path/to/data-africa-site
+ExecStart = /usr/bin/npm start
+```
+
