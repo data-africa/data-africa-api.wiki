@@ -36,6 +36,14 @@ sudo apt-get install nginx
 ### Create database
 ```createdb data_africa```
 
+Enter a Postgres command line:
+```psql```
+
+Run the following commands:
+
+```CREATE EXTENSION postgis;```
+```CREATE EXTENSION fuzzystrmatch;```
+
 Latest database archive is [available here](https://drive.google.com/open?id=0B0fngGlnqNt7SENoOU1tQ2pwQTA). Download the archive and unzip. Import to Postgres:
 
 
@@ -45,6 +53,11 @@ Latest database archive is [available here](https://drive.google.com/open?id=0B0
 psql data_africa < data_africa-05-03-17.sql
 ```
 
+### Setup API
+Follow the [API Installation Steps](https://github.com/Datawheel/data-africa-api) to setup the API application. Ensure you are able to run the API. 
+
+### Setup Site
+Follow the [steps here](https://github.com/Datawheel/data-africa-site) to setup the Frontend Site Application
 
 ### nginx
 
