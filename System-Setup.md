@@ -28,6 +28,24 @@ sudo apt-get install nginx
 
 ## Configure Software
 
+### Postgres Setup
+
+# Switch to postgres user
+```sudo -u postgres```
+
+# Create database
+```createdb data_africa```
+
+Latest database archive is [available here](https://drive.google.com/open?id=0B0fngGlnqNt7SENoOU1tQ2pwQTA). Download the archive and unzip. Import to Postgres:
+
+
+```unzip data_africa-05-03-17.sql.zip```
+
+```bash
+psql data_africa < data_africa-05-03-17.sql
+```
+
+
 ### nginx
 
 Example nginx config for the front-end site and API (requires SSL certificate and key).
@@ -97,22 +115,3 @@ server {
      }
 }
 ```
-
-### Postgres Setup
-
-# Switch to postgres user
-```sudo -u postgres```
-
-# Create database
-```createdb data_africa```
-
-Latest database archive is [available here](https://drive.google.com/open?id=0B0fngGlnqNt7SENoOU1tQ2pwQTA). Download the archive and unzip. Import to Postgres:
-
-
-```unzip data_africa-05-03-17.sql.zip```
-
-```bash
-psql data_africa < data_africa-05-03-17.sql
-```
-
-
