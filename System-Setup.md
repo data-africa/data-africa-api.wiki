@@ -1,0 +1,103 @@
+# Steps
+
+# Setting up a new instance
+
+## Installing Software
+
+Instal Node v7:
+
+```bash
+curl -sL https://deb.nodesource.com/setup_7.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
+
+Install Postgres 9.6+
+
+```bash
+sudo add-apt-repository "deb http://apt.postgresql.org/pub/repos/apt/ xenial-pgdg main"
+wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+sudo apt-get update
+sudo apt-get install postgresql-9.6
+```
+
+Install nginx
+
+```bash
+sudo apt-get install nginx
+```
+
+## Configure Software
+
+### nginx
+
+Example nginx config for the front-end site and API (requires SSL certificate and key).
+
+```bash
+server {
+    listen 80;
+    listen [::]:80;
+    server_name dataafrica.io;
+    return 301 https://beta.dataafrica.io$request_uri;
+}
+
+server {
+        listen     443 ssl;
+        ssl_certificate         /path/to/fullchain.pem;
+        ssl_certificate_key     /path/to/privkey.pem;
+
+        root /var/www/html;
+        #try_files /maintenance.html $uri $uri/index.html $uri.html @proxy;
+
+
+        # Add index.php to the list if you are using PHP
+        index index.html index.htm index.nginx-debian.html;
+
+        server_name beta.dataafrica.io;
+
+        location / {
+                if ($request_method = 'GET') {
+                        add_header 'Access-Control-Allow-Origin' '*';
+                        add_header 'Access-Control-Allow-Credentials' 'true';
+                        add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
+                        add_header 'Access-Control-Allow-Headers' 'DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type';
+                }
+                proxy_pass http://localhost:3300;
+                proxy_set_header       Host $host;
+                proxy_connect_timeout 300;
+                proxy_read_timeout    120;
+                proxy_send_timeout    120;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                proxy_set_header X-Forwarded-Proto $scheme;
+      }
+}
+
+server {
+        listen     80;
+	server_name api.dataafrica.io;
+        listen     443 ssl;
+        ssl_certificate         /path/to/cert.pem;
+        ssl_certificate_key     /path/to/sslkey.pem;
+
+
+	location / {
+		if ($request_method = 'GET') {
+			add_header 'Access-Control-Allow-Origin' '*';
+			add_header 'Access-Control-Allow-Credentials' 'true';
+			add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
+			add_header 'Access-Control-Allow-Headers' 'DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type';
+		}
+
+		proxy_pass http://localhost:5000;
+		proxy_set_header       Host $host;
+		proxy_connect_timeout 300;
+		proxy_read_timeout    120;
+		proxy_send_timeout    120;
+		proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+		proxy_set_header X-Forwarded-Proto $scheme;
+     }
+}
+```
+
+### PostgreSQL
+
+Assuming you have a database called data_africa:
