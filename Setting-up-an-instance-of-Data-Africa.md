@@ -1,5 +1,3 @@
-# Steps
-
 # Setting up a new instance
 
 ## Installing Software
