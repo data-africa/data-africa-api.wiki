@@ -26,9 +26,9 @@ Install nginx
 sudo apt-get install nginx
 ```
 
-## Configure Software
+# Configure Software
 
-### Postgres Setup
+## Postgres Setup
 
 ### Switch to postgres user
 ```sudo -u postgres```
