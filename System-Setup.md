@@ -98,6 +98,21 @@ server {
 }
 ```
 
-### PostgreSQL
+### Postgres Setup
 
-Assuming you have a database called data_africa:
+# Switch to postgres user
+```sudo -u postgres```
+
+# Create database
+```createdb data_africa```
+
+Latest database archive is [available here](https://drive.google.com/open?id=0B0fngGlnqNt7SENoOU1tQ2pwQTA). Download the archive and unzip. Import to Postgres:
+
+
+```unzip data_africa-05-03-17.sql.zip```
+
+```bash
+psql data_africa < data_africa-05-03-17.sql
+```
+
+
