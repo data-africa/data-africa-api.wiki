@@ -26,8 +26,6 @@ Install nginx
 sudo apt-get install nginx
 ```
 
-# Configure Software
-
 ## Postgres Setup
 
 ### Switch to postgres user
@@ -53,10 +51,10 @@ Latest database archive is [available here](https://drive.google.com/open?id=0B0
 psql data_africa < data_africa-05-03-17.sql
 ```
 
-### Setup API
+# Setup API
 Follow the [API Installation Steps](https://github.com/Datawheel/data-africa-api) to setup the API application. Ensure you are able to run the API. 
 
-### Setup Site
+# Setup Site
 Follow the [steps here](https://github.com/Datawheel/data-africa-site) to setup the Frontend Site Application
 
 ### nginx
