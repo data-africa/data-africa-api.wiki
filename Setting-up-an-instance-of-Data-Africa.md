@@ -1,5 +1,7 @@
 # Setting up a new instance
 
+This guide assumes the use of Ubuntu 16.04 (LTS). Minimum suggested VM requirements are 1 vCPU, 3GB RAM and 50GB of disk space.
+
 ## Installing Software
 
 Instal Node v7:
